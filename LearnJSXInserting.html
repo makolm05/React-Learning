@@ -27,12 +27,51 @@
         };
         
         root.render(
-            <div id={user.id} class="fdf" test-attribute={new Date().toDateString()}>
+            <div id={user.id} className="fdf" data-attribute={new Date().toDateString()}>
                 <p>Full name: {user.getFullName()}</p>
                 <p>Age: {user.age}</p>
                 <p>Local Time: {new Date().toLocaleTimeString()}</p>    
             </div>
         );
+
+        setTimeout(() => {
+            
+            console.log(rootNode.querySelector('.fdf').dataset)
+            const langs = [ "JavaScript", "TypeScript", "Java", "C#", "Python"];
+
+            
+            root.render(
+                
+                <ul>
+                    {langs.map((lang, index) => 
+                        <React.Fragment key={index}> {/*HTML warning, because only li can be in ul*/}
+                        <li>{lang}</li>
+                        <a f="f">TEST</a>
+                        </React.Fragment>
+                    )}
+                </ul>
+            );
+
+            let isLoggedIn = true;
+            setTimeout(() => root.render(<div>{isLoggedIn ? <h1>Добро пожаловать</h1> : <h1>Необходимо выполнить авторизацию</h1>}</div>), 2500);
+
+            
+            setTimeout(() => {
+                const userClassName = "user-info";
+                const styleObj = {
+                    color:"navy", 
+                    fontFamily:"Verdana"
+                };
+
+                root.render(
+                    <div className={userClassName}  style={styleObj}>
+                        <p style={{color: "red", textDecoration: "line-through"}}>Полное имя: {user.getFullName()}</p>
+                        <p>Возраст: {user.age}</p>
+                    </div>
+                )
+            }, 4500);
+        }, 2500);
+
    </script>
 </body>
 </html>

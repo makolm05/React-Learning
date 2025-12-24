@@ -8,6 +8,11 @@
     <div id="app"></div>
     <br/><br/><br/><br/><br/><br/>
     <div id="app2"></div>
+    <br/><br/><br/><br/><br/><br/>
+    <div id="app3">
+        <p>fsdafd</p>
+        <p>dasfsdfsdafsd</p>
+    </div>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
     <script type="text/babel" data-type="module">
         
@@ -17,15 +22,18 @@
         const rootNode = document.getElementById("app");    
         const root = ReactDOM.createRoot(rootNode);
         root.render(<h1>Test</h1>);
-        
 
         const rootNode2= document.getElementById("app2");
         const root2 = ReactDOM.createRoot(rootNode2);
         root2.render(<p>hello test</p>);
 
+        const rootNode3 = document.getElementById("app3");
+        const root3 = ReactDOM.createRoot(rootNode3);
+
         setTimeout(() => {
             root.render(<h2> TEEEEST <br/> <div>TEST 2</div> </h2>);
             root2.render(<p>hello {2 + 2} test 2</p>);
+            root3.render(<p>hello test</p>);
         }, 3000);
    </script>
 </body>
